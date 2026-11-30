@@ -190,10 +190,10 @@ The team will rotate designated roles every three weeks, but all members remain 
 
 | Name | GitHub username | Initial role | Role details |
 |---|---|---|---|
-|  Osei-wusu Jpether| oseiwusujepther-1 | Project manager | Coordinates planning, meetings, progress tracking, and stakeholder communication |
-|  |  | Lead developer | Leads application architecture and implementation, including integration |
-|  |  | Tester | Plans and performs testing, defect reporting, and acceptance verification |
-|  |  | Documentation lead | Maintains requirements, design, test evidence, reports, and demo guidance |
+| Osei-wusu Jepther | oseiwusujepther-1 | Project manager | Coordinates planning, meetings, progress tracking, and stakeholder communication |
+| Peprah Aikins | peprahaikins01 | Lead developer | Leads application architecture and implementation, including integration |
+| Hilda Kwakye | hildakwakye | Tester | Plans and performs testing, defect reporting, and acceptance verification |
+| Derrick Frimpong | DerrickFrimpong361 | Documentation lead | Maintains requirements, design, test evidence, reports, and demo guidance |
 
 The initial roles apply for the first three-week project period. The team should rotate these assignments every three weeks so that members gain experience across project coordination, development, testing, and documentation.
 
