@@ -236,9 +236,9 @@ Team roles will be assigned initially as follows and may rotate every three week
 | Name | GitHub username | Initial role | Responsibilities |
 |---|---|---|---|
 | Osei-wusu Jepther | oseiwusujepther-1 | Project manager | Planning, progress tracking, meeting coordination, and stakeholder communication |
-| ---| --- | Lead developer | Application architecture, implementation, and integration |
-| --- | --- | Tester | Test planning, defect reporting, regression testing, and acceptance verification |
-| ---| --- | Documentation lead | Requirements, design, setup, test evidence, reports, and demonstration materials |
+| <--->|<---> | Lead developer | Application architecture, implementation, and integration |
+|<---> |<---> | Tester | Test planning, defect reporting, regression testing, and acceptance verification |
+|<--->|<---> | Documentation lead | Requirements, design, setup, test evidence, reports, and demonstration materials |
 
 Although feature ownership is assigned, all team members share responsibility for backlog quality, code review, integration, testing, and final delivery.
 
