@@ -2,292 +2,330 @@
 
 ## Project Proposal
 
-**Project:** Clinic Queue Booking System  
-**Prepared by:** Group 39 – IT135  
-**Repository:** `oseiwusujepther-1/clinic-queue`  
-**Submission date:** November 2026
-
----
-
-## Executive Summary
-
-The Clinic Queue Booking System is a proposed web-based solution for reducing congestion, improving appointment management, and making clinic waiting times more transparent. The system enables patients to create accounts, schedule appointments, check in digitally, monitor their queue position, and receive SMS notifications. Clinic staff can manage appointments, place patients into a live queue, call the next patient, prioritize emergencies, and mark visits as served or missed.
-
-The project addresses a common operational problem in clinics: patients may arrive without clear appointment information, while reception staff must manually coordinate bookings and queues. A centralized digital system will improve communication, reduce repetitive administrative work, and provide clinic management with structured operational records.
-
-The initial system will use PHP, MySQL, HTML, CSS, and JavaScript. It will run in a local or hosted LAMP/XAMPP environment and integrate with the Arkesel SMS gateway for confirmations, queue updates, and patient reminders.
-
----
-
-## Problem Statement
-
-Clinic services are often managed with paper records, telephone calls, or informal physical queues. These methods can lead to:
-
-- Crowded waiting areas and unclear queue positions.
-- Duplicate or missed appointments.
-- Limited information for patients outside the clinic.
-- Increased workload for reception and administrative staff.
-- Difficulty estimating waiting times.
-- Limited records for follow-up and operational reporting.
-
-The Clinic Queue Booking System will replace fragmented manual coordination with a structured, secure, and accessible appointment and queue workflow.
-
----
-
-## Project Objectives
-
-### Primary objectives
-
-1. Allow patients to register, sign in, update their profiles, and manage appointments.
-2. Provide appointment scheduling for multiple clinic services.
-3. Create a live, daily queue beginning when patients check in.
-4. Give patients an accurate queue position and estimated waiting time.
-5. Enable staff to call, prioritize, serve, cancel, or mark patients as no-shows.
-6. Send timely SMS confirmations and queue notifications.
-7. Generate daily and patient reports for operational follow-up.
-
-### Expected benefits
-
-- Reduced waiting-room congestion.
-- Improved transparency for patients.
-- Faster and more consistent queue management.
-- Fewer scheduling conflicts and missed appointments.
-- Better availability of service and waiting-time information.
-- Centralized records for administration and reporting.
-
----
-
-## Scope
-
-### In scope
-
-#### Patient portal
-
-- Account registration and authentication.
-- Profile management.
-- Appointment booking, editing, rescheduling, and cancellation.
-- Check-in for same-day appointments.
-- Queue position and estimated wait-time tracking.
-- Optional secure passport-photo upload.
-- SMS confirmation and queue notifications.
-- Access to a patient visit report through an expiring link.
-
-#### Staff portal
-
-- Secure staff sign-in with role-based access.
-- Appointment and patient management.
-- Live view of waiting and called patients.
-- Call-next-patient functionality.
-- Emergency priority handling.
-- Completion and no-show status updates.
-- Daily clinic reporting.
-- Individual patient reports.
-
-#### Core system and infrastructure
-
-- PHP 8.1 or later.
-- MySQL or MariaDB relational database.
-- Responsive HTML, CSS, and JavaScript interface.
-- Password hashing and server-side validation.
-- Arkesel SMS gateway integration.
-- Notification and delivery-status logging.
-- Database relationships and constraints.
-- Automated unit tests for queue logic.
-
-### Out of scope
-
-The following capabilities may be considered for future releases:
-
-- Online payment integration.
-- Telemedicine consultations.
-- Full hospital information-system integration.
-- Multi-clinic or multi-location support.
-- Native mobile applications.
-- Electronic medical-record storage.
-- Public production-scale hosting and support operations.
-
----
-
-## Stakeholders
-
-| Stakeholder | Interest and benefit |
+| Document information | Details |
 |---|---|
-| Patients | Easier booking, clearer waiting times, fewer unnecessary clinic visits |
-| Reception staff | Faster appointment management and check-in |
-| Nurses and clinicians | An organized, real-time view of patients who need attention |
-| Clinic administrators | Operational reports, queue visibility, and better planning |
-| Project team | Delivery of a tested, documented software engineering project |
-| Arkesel | External SMS service provider |
+| **Project** | Clinic Queue Booking System |
+| **Course** | IT135 — Software Engineering |
+| **Team** | Group 39 |
+| **Prepared by** | Group 39 project team |
+| **Repository** | [GROUP-39-IT135-CLINIC-QUEUE-BOOKING](https://github.com/oseiwusujepther-1/GROUP-39-IT135-CLINIC-QUEUE-BOOKING) |
+| **Submission date** | November 2026 |
+| **Document status** | Initial project proposal |
 
 ---
 
-## Proposed Solution
+## 1. Executive Summary
 
-The solution is organized around four main workflows:
+The Clinic Queue Booking System is a proposed web-based application that enables patients to create accounts, view clinic availability, book appointments, reschedule or cancel bookings, and monitor their place in a digital queue. Authorized clinic staff will manage schedules, appointments, patient queues, and operational reports through a secure staff interface.
 
-1. **Patient registration and appointment booking**  
-   A patient creates an account, chooses an available service and time slot, and submits an appointment request.
+The project addresses the inefficiency of paper-based records, telephone scheduling, and unmanaged physical waiting lines. By providing clear appointment information and real-time queue status, the system will reduce avoidable congestion, missed appointments, and administrative workload while improving the patient experience.
 
-2. **Check-in and queue creation**  
-   On the appointment date, the patient checks in. The system creates a numbered queue entry and records the appointment as checked in.
-
-3. **Queue processing**  
-   Staff view active waiting and called patients. The next patient is selected according to emergency priority and queue number. Updates are logged and SMS notifications are sent where configured.
-
-4. **Reporting and follow-up**  
-   Staff mark visits as served or missed and can review daily statistics. Served patients can receive a time-limited link to view and print their visit report.
-
-The database is designed with separate entities for patients, staff, services, appointments, queue entries, notifications, and secure patient-report links.
+The initial solution will use PHP, MySQL or MariaDB, HTML, CSS, and JavaScript in a local or hosted LAMP/XAMPP environment. The system will also support optional integration with the Arkesel SMS gateway for confirmations, reminders, and queue notifications. Clinical decision-making remains outside the scope of this project.
 
 ---
 
-## Key Features
+## 2. Background and Problem Statement
 
-| Feature | Description |
+Many clinics continue to manage appointments and queues through telephone calls, paper registers, or informal waiting lists. These methods present several operational challenges:
+
+- Patients cannot easily determine whether a suitable appointment time is available.
+- Reception staff must manually confirm appointments and update waiting lists.
+- Double bookings and conflicting appointments may occur.
+- Patients may not know their current queue position or estimated waiting time.
+- Missed appointments and cancellations are difficult to track promptly.
+- Clinic managers lack reliable data for evaluating waiting times and service demand.
+- Sensitive patient information may be handled inconsistently across paper records and informal processes.
+
+A centralized digital system can improve transparency and coordination by applying consistent booking rules, restricting information by user role, and maintaining one current source of appointment and queue data.
+
+---
+
+## 3. Project Aim
+
+To develop a secure, responsive, and maintainable clinic appointment and queue-management system that supports patient self-service and efficient staff operations.
+
+---
+
+## 4. Project Objectives
+
+The project will:
+
+1. Allow patients to register, authenticate, and maintain the profile information needed for appointments.
+2. Display appointment availability according to schedules maintained by authorized clinic staff.
+3. Enable patients to book, review, reschedule, and cancel appointments.
+4. Prevent double booking and maintain consistent appointment and queue records.
+5. Provide patients and staff with current queue information.
+6. Give authorized staff tools to manage clinic schedules, appointments, queue status, and daily reports.
+7. Send optional SMS confirmations and reminders through Arkesel.
+8. Apply role-based access control and protect private patient information.
+9. Produce a tested, documented implementation suitable for demonstration in a local clinic environment.
+
+---
+
+## 5. Scope
+
+### 5.1 Patient functions
+
+- Account registration and secure authentication
+- Profile viewing and updates
+- Viewing available appointment dates and time slots
+- Booking an available appointment
+- Viewing appointment details and status
+- Rescheduling or cancelling an eligible appointment
+- Viewing queue position and queue status
+- Receiving optional SMS confirmations, reminders, and queue updates
+
+### 5.2 Staff functions
+
+- Secure staff authentication and role-based authorization
+- Creating and updating clinic schedules
+- Viewing and managing patient appointments
+- Checking patients into the daily queue
+- Viewing and updating current queue status
+- Calling or completing queue entries
+- Recording cancellations and no-shows
+- Reviewing basic daily appointment and queue reports
+
+### 5.3 Administrative and technical functions
+
+- Password hashing and server-side input validation
+- Secure database storage and relationships
+- Transactional booking and queue updates
+- Validation and error feedback
+- Notification and delivery-status logging
+- Responsive desktop and mobile interfaces
+- Automated tests for booking and queue behavior
+- Setup, usage, and technical documentation
+
+### 5.4 Exclusions
+
+The initial release does not include:
+
+- Online payments
+- Telemedicine or video consultations
+- Multi-clinic or multi-location support
+- Medical record storage or clinical history management
+- Automated clinical triage or medical advice
+- Integration with a hospital information system
+- Native Android or iOS applications
+- Public production hosting or 24-hour technical support
+
+---
+
+## 6. Stakeholders
+
+| Stakeholder | Interest and contribution |
 |---|---|
-| Secure accounts | Password-based patient and staff authentication with hashed passwords |
-| Appointment management | Booking, viewing, rescheduling, and cancellation |
-| Daily queue | Queue numbers reset each day and follow an ordered calling process |
-| Emergency priority | Staff can move urgent cases ahead of the ordinary queue |
-| Wait estimates | Waiting time is calculated from patients ahead and average service duration |
-| SMS notifications | Booking confirmations, queue alerts, turn notifications, and reports |
-| Staff dashboard | Live queue and appointment administration |
-| Daily reports | Appointment and queue outcomes for operational review |
-| Visit reports | Time-limited patient report links for printing or saving |
+| Patients | Convenient booking, clear appointment information, queue visibility, and status notifications |
+| Reception staff | Efficient schedule and appointment management |
+| Nurses and clinicians | An organized view of patients awaiting consultation |
+| Clinic administrators | Better operational records and improved resource planning |
+| Group 39 | Development, testing, documentation, integration, and project delivery |
+| Arkesel | External SMS gateway for optional notifications |
 
 ---
 
-## Development Approach
+## 7. Proposed Solution
 
-The team will use Agile Scrum with three-week sprints. Each sprint will produce a usable, tested increment rather than a document-only release. Work will be managed through a prioritized product backlog with clear acceptance criteria.
+The proposed solution is a role-based web application with separate patient and staff workflows.
 
-### Scrum activities
+### 7.1 Patient workflow
 
-- Sprint planning and goal setting.
-- Short regular team check-ins.
-- Feature development in shared branches.
-- Pull request review and integration.
-- Sprint review and stakeholder demonstration.
-- Sprint retrospective and process improvement.
+1. The patient creates an account and signs in.
+2. The patient selects a clinic service and views available time slots.
+3. The system validates the selected slot and confirms the booking.
+4. The patient may review, reschedule, or cancel the booking where permitted.
+5. On the appointment date, eligible patients check in and join the digital queue.
+6. The patient monitors the current queue status.
+7. SMS notifications are sent if the provider is configured.
 
-### Technical principles
+### 7.2 Staff workflow
 
-- Reuse a small set of shared database and authentication helpers.
-- Keep queue calculations in a dedicated service class.
-- Validate all user input on the server.
-- Protect staff actions behind authenticated staff sessions.
-- Use database transactions for check-in and call-next operations.
-- Record SMS attempts and delivery status.
-- Test queue ordering and wait-estimation logic automatically.
+1. Authorized staff sign in through the staff interface.
+2. Staff maintain clinic schedules and appointment availability.
+3. Staff review appointments and check patients into the queue.
+4. Staff update queue status as patients are called or served.
+5. Staff record cancelled appointments or no-shows.
+6. Staff view basic daily reports to assess clinic activity.
+
+### 7.3 System architecture
+
+The application will use a conventional three-tier architecture:
+
+- **Presentation layer:** Responsive HTML, CSS, and JavaScript.
+- **Application layer:** PHP controllers, authentication, validation, and queue services.
+- **Data layer:** A relational MySQL or MariaDB database.
+
+Shared database access and helper functions will reduce duplication and support consistent validation and error handling. Database transactions and constraints will protect against conflicting appointments and inconsistent queue updates.
 
 ---
 
-## Roles and Responsibilities
+## 8. Key Features
 
-The team will rotate designated roles every three weeks, but all members remain responsible for backlog quality, integration, testing, and final delivery.
+| Feature | Benefit |
+|---|---|
+| Secure accounts | Protects patient information and restricts staff actions |
+| Appointment scheduling | Gives patients a clear view of available times |
+| Conflict prevention | Prevents the same appointment slot from being booked repeatedly |
+| Rescheduling and cancellation | Allows appointments to be managed without repeated calls |
+| Digital queue | Provides clearer waiting information and an orderly calling process |
+| Staff controls | Centralizes schedule, appointment, and queue administration |
+| SMS integration | Supports confirmations and patient reminders |
+| Operational reports | Provides basic records for follow-up and clinic planning |
+| Responsive interface | Supports common desktop and mobile browsers |
 
-### Project Team
+---
 
-| Name | GitHub username | Initial role | Role details |
+## 9. Requirements Summary
+
+### 9.1 Functional requirements
+
+- A patient must authenticate before accessing private appointment information.
+- The system must display availability maintained by authorized staff.
+- A patient must be able to book an available slot.
+- The system must prevent conflicting active bookings.
+- A patient must be able to view, cancel, or reschedule an eligible appointment.
+- Staff must be able to manage schedules and appointments.
+- Staff must be able to update queue status.
+- Patients and staff must receive clear success or failure feedback.
+- SMS notifications must be optional and must not prevent core booking operations from functioning.
+
+### 9.2 Non-functional requirements
+
+- Passwords will be stored using PHP password hashing.
+- Staff functions will require authentication and appropriate authorization.
+- Patients will only access their own private booking information.
+- The interface will be responsive and usable with desktop and mobile browsers.
+- Database writes affecting appointments or queues will use appropriate constraints and transactions.
+- Input will be validated on the server and errors will not expose credentials or implementation details.
+- The system will include automated tests for key booking and queue rules.
+- The codebase and setup instructions will support independent development and team review.
+
+---
+
+## 10. Development Method
+
+The team will use **Agile Scrum** with three-week sprints.
+
+### 10.1 Scrum activities
+
+- Maintain a prioritized product backlog.
+- Define a sprint goal and select a realistic set of backlog items.
+- Develop features in separate branches.
+- Review and integrate changes through pull requests.
+- Hold brief regular check-ins.
+- Demonstrate the completed increment at each sprint review.
+- Conduct retrospectives and improve the next sprint.
+
+### 10.2 Initial delivery sequence
+
+| Increment | Principal output |
+|---|---|
+| Sprint 1 | Database setup, authentication, and basic patient and staff workflows |
+| Sprint 2 | Appointment availability, booking rules, rescheduling, and queue check-in |
+| Sprint 3 | Queue controls, SMS integration, reports, testing, and final documentation |
+
+The team may adjust priorities if stakeholder feedback or integration testing identifies higher-risk work.
+
+---
+
+## 11. Project Team
+
+Team roles will be assigned initially as follows and may rotate every three weeks.
+
+| Name | GitHub username | Initial role | Responsibilities |
 |---|---|---|---|
-| Osei-wusu Jepther | oseiwusujepther-1 | Project manager | Coordinates planning, meetings, progress tracking, and stakeholder communication |
-| Peprah Aikins | peprahaikins01 | Lead developer | Leads application architecture and implementation, including integration |
-| Hilda Kwakye | hildakwakye | Tester | Plans and performs testing, defect reporting, and acceptance verification |
-| Derrick Frimpong | DerrickFrimpong361 | Documentation lead | Maintains requirements, design, test evidence, reports, and demo guidance |
+| Osei-wusu Jepther | oseiwusujepther-1 | Project manager | Planning, progress tracking, meeting coordination, and stakeholder communication |
+| ---| --- | Lead developer | Application architecture, implementation, and integration |
+| --- | --- | Tester | Test planning, defect reporting, regression testing, and acceptance verification |
+| ---| --- | Documentation lead | Requirements, design, setup, test evidence, reports, and demonstration materials |
 
-The initial roles apply for the first three-week project period. The team should rotate these assignments every three weeks so that members gain experience across project coordination, development, testing, and documentation.
-
-| Area | Responsibility |
-|---|---|
-| Project coordination | Planning, sprint organization, progress tracking, and stakeholder communication |
-| Development | Database access, booking, queue, authentication, and SMS functionality |
-| Quality assurance | Test cases, bug reporting, regression checks, and acceptance testing |
-| Documentation | Requirements, design, test evidence, reports, and demo guidance |
-
-The complete team list is maintained in the repository README.
+Although feature ownership is assigned, all team members share responsibility for backlog quality, code review, integration, testing, and final delivery.
 
 ---
 
-## Proposed Schedule
+## 12. Quality and Acceptance Criteria
 
-| Phase | Main activities | Expected outcome |
-|---|---|---|
-| Analysis | Elicit requirements and confirm workflows | Approved scope and initial backlog |
-| Design | Database, UML, interface, and security design | Technical and process specifications |
-| Sprint 1 | Accounts, database setup, basic patient workflow | Registration and appointment foundation |
-| Sprint 2 | Queue check-in, live queue, and staff controls | Operational queue prototype |
-| Sprint 3 | SMS integration, reports, and validation | Complete feature increment |
-| Integration | Cross-browser and end-to-end testing | Stable demonstration build |
-| Finalization | Fixes, documentation, demonstration, and submission | Final deliverables |
+The initial implementation will be accepted when:
 
----
-
-## Requirements and Quality Criteria
-
-### Functional acceptance criteria
-
-- A registered patient can book an appointment for an active service.
-- A patient can reschedule or cancel an eligible booking.
-- A same-day appointment can be checked in once.
-- Each check-in receives a unique daily queue number.
-- Emergency entries are ordered ahead of ordinary entries.
-- Staff can call the next patient and update its status.
-- SMS configuration failures do not prevent core queue operations.
-- Staff can produce a daily report.
-
-### Non-functional acceptance criteria
-
-- The interface is usable on desktop and common mobile screen sizes.
-- Passwords are stored using PHP password hashing.
-- Database writes use constraints and appropriate transactions.
-- The system returns clear validation and error messages.
-- Sensitive operations require an authenticated session.
-- Automated tests cover queue sorting and wait-time calculations.
+1. A registered patient can authenticate and view private account information.
+2. A patient can view availability and complete a valid appointment booking.
+3. The system prevents the same active slot from being booked twice.
+4. A patient can view or cancel an eligible appointment.
+5. An authorized staff member can maintain clinic availability.
+6. Staff can manage appointments and update queue status.
+7. Queue and appointment changes preserve consistent status and produce clear feedback.
+8. Core workflows are usable on desktop and common mobile browser sizes.
+9. Passwords, private data, and staff functions are protected by appropriate controls.
+10. Automated tests pass for the central booking and queue behaviors.
+11. The repository contains current setup and usage documentation.
 
 ---
 
-## Risk Management
+## 13. Tools and Technology
+
+- PHP 8.1 or later
+- MySQL or MariaDB
+- HTML, CSS, and JavaScript
+- XAMPP or an equivalent local PHP/MySQL environment
+- Git and GitHub
+- GitHub pull requests for code review
+- Composer and PHPUnit for dependency management and testing
+- Arkesel SMS gateway for optional notification integration
+- Mermaid or PlantUML for supporting technical diagrams
+
+---
+
+## 14. Risk Management
 
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
-| SMS provider configuration or network failure | Medium | Medium | Log failures; preserve core system functionality; allow configuration-free testing |
-| Inconsistent team availability | Medium | Medium | Use short asynchronous updates and a visible backlog |
-| Integration conflicts between features | Medium | High | Feature branches, pull requests, and regular integration |
-| Database or queue transaction errors | Low | High | Transactions, constraints, and targeted unit tests |
-| Weak or duplicated patient validation | Medium | Medium | Server-side validation and database uniqueness constraints |
-| Scope growth beyond course schedule | Medium | High | Use the stated out-of-scope list and prioritize sprint items |
-| Privacy of patient records | Medium | High | Least-privilege access, hashed secrets, expiring report links, and cautious logging |
+| SMS provider or network failure | Medium | Medium | Keep the SMS integration optional and log failures while preserving core functions |
+| Conflicting team schedules | Medium | Medium | Use short asynchronous updates and maintain a visible backlog |
+| Integration conflicts | Medium | High | Use feature branches, pull requests, regular integration, and shared interface decisions |
+| Booking or queue inconsistency | Low | High | Use database constraints, transactions, server validation, and targeted tests |
+| Unauthorized access or data exposure | Medium | High | Use authentication, role checks, password hashing, least-privilege access, and secure error handling |
+| Scope expansion | Medium | High | Maintain the stated exclusions and prioritize Must requirements |
+| Unvalidated stakeholder assumptions | Medium | Medium | Record decisions in elicitation notes and confirm workflows during sprint reviews |
+| Insufficient testing time | Medium | High | Test core workflows continuously and reserve an integration and defect-fix period |
 
 ---
 
-## Tools and Resources
+## 15. Success Measures
 
-- PHP 8.1+
-- MySQL or MariaDB
-- XAMPP or an equivalent PHP/MySQL environment
-- Composer and PHPUnit
-- Arkesel SMS API
-- HTML, CSS, and JavaScript
-- Git and GitHub
-- GitHub Pull Requests for code review
-
----
-
-## Success Measures
-
-The proposal will be considered successful when the project demonstrates:
+The project will be considered successful when it demonstrates:
 
 - A complete patient registration and appointment workflow.
-- A reliable live queue with emergency priority.
-- Staff controls for calling and completing patients.
-- SMS notifications or a clearly documented and tested fallback.
-- Daily and patient reporting.
-- A responsive and professional interface.
-- Automated tests for core queue behavior.
-- Final requirements, design, test, risk, demo, and submission documentation.
+- Consistent schedule, booking, and queue records.
+- Secure staff and patient access.
+- Staff tools for managing appointments and queues.
+- Optional SMS notifications with a documented fallback.
+- Basic reporting for operational follow-up.
+- Responsive, understandable patient and staff interfaces.
+- Automated tests for key booking and queue rules.
+- Current requirements, design, process, test, risk, and demonstration documentation.
 
 ---
 
-## Conclusion
+## 16. Sustainability and Future Enhancements
 
-The Clinic Queue Booking System offers a practical, measurable solution to appointment and waiting-room management problems. Its initial scope is achievable for a small student team and provides a strong foundation for clinic-focused digital services. Agile Scrum will allow the team to deliver increments, obtain feedback, and control risk while retaining a clear focus on patient experience, staff efficiency, and system quality.
+After successful delivery of the initial system, future releases may consider:
+
+- Online payment integration
+- Telemedicine consultations
+- Multi-clinic support
+- Integration with an established hospital information system
+- Calendar synchronization
+- More detailed utilization and waiting-time analytics
+- In-app push notifications
+- Accessibility and internationalization improvements
+
+These enhancements must not delay delivery of the initial clinic booking and queue-management scope.
+
+---
+
+## 17. Conclusion
+
+The Clinic Queue Booking System provides a practical response to avoidable appointment and queue-management problems in clinics. The proposed system combines patient self-service, staff operational control, secure data management, and optional SMS communication in a small, maintainable implementation.
+
+Using Agile Scrum and clearly assigned responsibilities, Group 39 will deliver the project incrementally, test core workflows, integrate team contributions, and document each major deliverable. The system has a realistic initial scope and can provide a strong foundation for future clinic-focused enhancements.
